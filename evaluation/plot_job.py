@@ -7,6 +7,7 @@ import csv, re, math
 from pathlib import Path
 from collections import defaultdict
 import matplotlib
+import matplotlib.pyplot as plt
 import numpy as np
 
 

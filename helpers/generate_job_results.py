@@ -16,7 +16,6 @@ strats = [
     GOO,
     TD_GJO1,
     TD_GJO2,
-    TD_GJO2,
     TD_GJO3,
     TD_GOO_Exhaustive,
     TD_GOO_Heuristic,
@@ -162,7 +161,7 @@ def run_heuristics_gamma():
 if __name__ == "__main__":
 
     # generate DPsize results for JOB
-    # run_dp()
+    run_dp()
 
     # generate Greedy Heuristic results for JOB
     run_heuristics(

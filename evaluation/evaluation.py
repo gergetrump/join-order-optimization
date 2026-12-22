@@ -150,6 +150,7 @@ class Evaluation:
     def write_csv(self, filename: str):
         eval_dir = Path(__file__).parent
         out_path = eval_dir / filename
+        out_path.parent.mkdir(parents=True, exist_ok=True)
 
         with out_path.open("w", newline="") as f:
             writer = csv.writer(f)
@@ -185,6 +186,7 @@ class OptimalCosts:
     def write_csv(self, filename: str):
         eval_dir = Path(__file__).parent
         out_path = eval_dir / filename
+        out_path.parent.mkdir(parents=True, exist_ok=True)
 
         with out_path.open("w", newline="") as f:
             writer = csv.writer(f)

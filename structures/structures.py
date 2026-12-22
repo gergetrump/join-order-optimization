@@ -1,6 +1,4 @@
 from __future__ import annotations
-import networkx as nx
-import matplotlib.pyplot as plt
 import json
 from pathlib import Path
 from helpers.ce_errors import *
@@ -56,6 +54,9 @@ class JoinTreeNode:
 
     @staticmethod
     def visualize(root: JoinTreeNode):
+        import matplotlib.pyplot as plt
+        import networkx as nx
+
         if root is None:
             raise RuntimeError("JoinTree is empty")
 
@@ -160,7 +161,7 @@ class Query:
         self.cards_ce_error = get_noisy_cards(self.cards, gamma=gamma)
 
     def from_file(self) -> None:
-        base = Path(__file__).parent.parent / f"query_details/{self.file_name}"
+        base = Path(__file__).parent.parent / "query_details" / self.file_name
         path = base / self.name
         data = json.loads(Path(path).read_text())
 
@@ -194,6 +195,9 @@ class Query:
             self.join_sels[edge] = sel
 
     def query_graph(self, save_path: str | None = None):
+        import matplotlib.pyplot as plt
+        import networkx as nx
+
         g = nx.Graph()
         for alias in self.aliases:
             g.add_node(alias, cardinality=self.cards.get(frozenset({alias})))

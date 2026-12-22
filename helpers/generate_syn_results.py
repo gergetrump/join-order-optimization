@@ -43,7 +43,6 @@ def run_heuristics(in_dir_opt: str = "gen_opt_costs_raw", out_dir: str = "gen_gr
         GOO,
         TD_GJO1,
         TD_GJO2,
-        TD_GJO2,
         TD_GJO3,
         TD_GOO_Exhaustive,
         TD_GOO_Heuristic,
@@ -261,6 +260,7 @@ def raw_to_actual(input_dir: str, output_dir: str):
 def plot():
     eval_root = (Path(__file__).parent.parent / "evaluation").resolve()
     out_dir = eval_root / "visuals" / "gen"
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     plot_line_plots_subopt_nrels_shape("gen/gen_greedy", str(out_dir / "line_subopt_nrels"))
     plot_line_plots_runtime_nrels_shape("gen/gen_greedy", str(out_dir / "line_runtime_nrels"))
@@ -298,11 +298,11 @@ def plot():
     plot_summary_subopt_runtime_shape("gen/gen_greedy", str(out_dir /
                                                             "plot_summary_subopt_runtime_gen_group2_grid"), 2, "grid")
 
-    plot_ce_error_gamma_agg("gen/gen_greedy", "../evaluation/visuals/gen_ceerror/line_plot_ceerror_gamma_agg")
-    plot_ce_error_gamma_agg("gen/gen_greedy", "../evaluation/visuals/gen_ceerror/line_plot_ceerror_gamma_agg", "chain")
-    plot_ce_error_gamma_agg("gen/gen_greedy", "../evaluation/visuals/gen_ceerror/line_plot_ceerror_gamma_agg", "cycle")
-    plot_ce_error_gamma_agg("gen/gen_greedy", "../evaluation/visuals/gen_ceerror/line_plot_ceerror_gamma_agg", "star")
-    plot_ce_error_gamma_agg("gen/gen_greedy", "../evaluation/visuals/gen_ceerror/line_plot_ceerror_gamma_agg", "grid")
+    gamma_dir = eval_root / "visuals" / "gen_ceerror"
+    gamma_dir.mkdir(parents=True, exist_ok=True)
+    gamma_plot = str(gamma_dir / "line_plot_ceerror_gamma_agg")
+    for shape in (None, "chain", "cycle", "star", "grid"):
+        plot_ce_error_gamma_agg("gen/gen_greedy", gamma_plot, shape)
 
 
 def combine_gamma_results(input_dir: str, output_dir: str):

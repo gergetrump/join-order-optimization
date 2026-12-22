@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.idea/
+query_details/
+query_graphs/
+evaluation/results/
+evaluation/visuals/

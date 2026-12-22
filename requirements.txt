@@ -1,0 +1,4 @@
+# Optional dependencies for the original experiments and plots.
+matplotlib>=3.7
+networkx>=3
+numpy>=1.24

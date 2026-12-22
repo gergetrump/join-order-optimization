@@ -1,5 +1,3 @@
-from turtle import Shape
-
 from evaluation.evaluation import Result
 from pathlib import Path
 import csv
